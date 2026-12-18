@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Workline
 
-## Getting Started
+Jobs, scholarships and hiring in Rwanda. Built with Next.js (App Router, Cache Components), MongoDB (Mongoose) and Cloudinary.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Jobs**: search and filter by keyword, category, location (Kigali and districts) and job type; detail pages with JobPosting structured data for search engines.
+- **Scholarships**: filter by study level, funding and country, sorted by closing date.
+- **Post a job**: employers submit vacancies (with logo upload to Cloudinary). Submissions wait for admin review.
+- **Admin** (`/admin`): password-protected dashboard to publish, reject, feature, unpublish and delete listings, and to create jobs and scholarships directly.
+- Sitemap, robots.txt, per-page metadata, mobile-friendly layout.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env.local` and fill in the values (MongoDB URI, Cloudinary keys, an admin password and a long random `AUTH_SECRET`).
+3. Optional: load demo listings (all organisations are fictional):
+   ```bash
+   npm run seed        # add demo data
+   npm run seed:clear  # remove demo data
+   ```
+4. Run:
+   ```bash
+   npm run dev
+   ```
+   Open http://localhost:3000. The admin area is at http://localhost:3000/admin.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploying (Vercel)
 
-## Learn More
+Import the repository in Vercel and add the same environment variables as in `.env.local` (set `NEXT_PUBLIC_SITE_URL` to your real domain). In MongoDB Atlas, under Network Access, allow connections from your hosting provider (for Vercel, `0.0.0.0/0`).
 
-To learn more about Next.js, take a look at the following resources:
+## Project layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app` – pages and routes
+- `src/components` – UI components and forms
+- `src/lib/data.ts` – cached database reads (tagged `jobs` / `scholarships`, refreshed when admins make changes)
+- `src/lib/actions.ts` – server actions (submit, login, publish, delete…)
+- `src/models` – Mongoose models
+- `scripts/seed.mjs` – demo data

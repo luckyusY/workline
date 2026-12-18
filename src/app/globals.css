@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #f6f4ec;
+  --color-ink: #0f1d17;
+  --color-muted: #5b675f;
+  --color-line: #e2ddcd;
+  --color-brand: #0b6e4f;
+  --color-brand-dark: #07513a;
+  --color-brand-soft: #dcefe5;
+  --color-sun: #f5c518;
+  --color-sun-soft: #fdf3c8;
+  --color-sky: #0096cf;
+  --color-sky-soft: #ddf1fa;
+  --color-danger: #b42318;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@utility font-display {
+  font-family: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+  letter-spacing: -0.025em;
+}
+
+@utility field {
+  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-muted/60 focus:border-brand focus:ring-4 focus:ring-brand/10;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[15px] font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+
+@utility btn-sun {
+  @apply btn bg-sun text-ink hover:brightness-95;
+}
+
+@utility btn-ghost {
+  @apply btn border border-line bg-white text-ink hover:border-ink/30;
+}
+
+@utility prose-listing {
+  @apply text-[15.5px] leading-7 text-ink/85;
+  white-space: pre-line;
+}
+
+@utility grain {
+  background-image: radial-gradient(rgba(15, 29, 23, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
